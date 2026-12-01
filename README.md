@@ -1,33 +1,29 @@
-# Shared accounts, divided by the union
+# wax-collection-holder-overlap-cluster
 
-**Trust label:** `educational-reference`  
-**Catalog:** `wax-ecosystem-blueprint-catalog` (private index; not this public course)
+> **Trust:** `educational-reference`  
+> Jaccard on **caller-supplied** account lists. A sample page is not the holder set.
 
-`alice`+`bob` against `bob`+`carol` is `1/3`. The Analyze button is not this function.
+## What is true
 
-The course is [EDUCATION.md](EDUCATION.md).
-
-## What is true (executed)
-
-| Rule | Result |
+| Piece | Role |
 | --- | --- |
-| `["alice","bob","bob"]` vs `["bob","carol"]` | intersection 1, union 3, score 1/3 |
-| Same set | score 1 |
-| No shared name | score 0 |
-| Empty list, 65 names, or `Alice` | `ok: false` with a reason |
+| `src/jaccard.ts` | Pure Jaccard + pairwise edges (no network) |
+| `src/jaccard.test.ts` | alice+bob vs bob+carol → 1/3 |
+| `examples/live/` | Optional one-page Atomic accounts sample |
+| UI | Demo fixtures, typed lists, or sample-page compare |
 
-Lists are arguments. Nothing is fetched. Duplicate names count once. The cap is 64 names per side.
+## What is not claimed
 
-## What the page does instead
+- Full holder-set crawl
+- D3 force graph product
+- Math.random “similarity”
+- Partnership or collusion conclusions from page 1
 
-`app/page.tsx` labels itself Jaccard and then calls `Math.random()`. There is no D3 graph and no worker. Do not quote a percentage from that button.
-
-## AtomicAssets v2
-
-Owner lists for a real overlap or airdrop belong to a block you name. This function does not call `/atomicassets/v1/accounts`. v2 also removed the custodial `holders` table. A ratio is not a payment. Pool splits live in [wax-nft-backed-token-unlock-visualizer](https://github.com/pixel-journey/wax-nft-backed-token-unlock-visualizer).
+## Run
 
 ```bash
 npm test
+npm run dev
 ```
 
-MIT — Pixel Journey
+See [docs/API-USAGE.md](docs/API-USAGE.md).
